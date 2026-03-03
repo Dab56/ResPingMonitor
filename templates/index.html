@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResPingMonitor - Tracer & Statistics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>ResPingMonitor</h1>
+            <p class="subtitle">Real-time Ping Statistics & History</p>
+        </header>
+
+        <section class="controls">
+            <div class="card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                    <h3>Live Monitoring</h3>
+                    <div class="live-response" style="height: auto; text-align: right;">
+                        <span class="latency-label">Current:</span>
+                        <span id="liveLatency" class="latency-value" style="font-size: 1.5rem;">-- ms</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="ipAddress" placeholder="Enter IP Address (e.g. 8.8.8.8)" autocomplete="off">
+                    <button id="startBtn" class="btn btn-primary">Start Monitoring</button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>Stop</button>
+                </div>
+                <div id="statusIndicator" class="status-indicator">
+                    <span class="dot"></span> <span class="status-text">Idle</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Historical Logs</h3>
+                <div class="input-group">
+                    <select id="logFiles">
+                        <option value="">Select a log file...</option>
+                    </select>
+                    <button id="loadLogBtn" class="btn btn-secondary">Load Log</button>
+                    <button id="refreshLogsBtn" class="btn btn-icon" title="Refresh list">
+                        &#8635;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <main class="visualization">
+            <div id="chartContainer" class="chart-card">
+                <!-- Plotly chart will be injected here -->
+                <div id="pingChart"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 ResPingMonitor</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
